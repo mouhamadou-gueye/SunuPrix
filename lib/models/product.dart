@@ -2,54 +2,47 @@ class Product {
   final String id;
   final String name;
   final String description;
+  final String specifications;
+  final String origine;
   final double price;
   final String imagePath;
   final String unit;
   final bool inStock;
   int quantity;
+  final bool isBase64Image;
 
   Product({
     required this.id,
     required this.name,
     required this.description,
+    required this.specifications,
+    required this.origine,
     required this.price,
     required this.imagePath,
     required this.unit,
     this.inStock = true,
     this.quantity = 1,
+    this.isBase64Image = false,
   });
+
+  factory Product.fromJson(Map<String, dynamic> json) {
+    final image = json['image'] ?? 'riz.png';
+    final isBase64 = image.length > 100;
+    return Product(
+      id: json['id'].toString(),
+      name: json['name'] ?? '',
+      description: json['description'] ?? '',
+      specifications: json['specifications'] ?? '',
+      origine: json['origine'] ?? '',
+      price: double.parse(json['price'].toString()),
+      imagePath: isBase64 ? image : 'images/$image',
+      unit: json['unit'] ?? '1kg',
+      inStock: json['in_stock'] == 1 || json['in_stock'] == true,
+      isBase64Image: isBase64,
+    );
+  }
 }
 
-// Données fictives des produits
-final List<Product> sampleProducts = [
-  Product(
-    id: '1',
-    name: 'Royal Umbrella Riz Parfumé - Sac 50kg',
-    description:
-        'Riz de qualité supérieure, récolté et transformé en Sénégal, grain long.',
-    price: 24000,
-    imagePath: 'images/riz.png',
-    unit: '50kg',
-  ),
-  Product(
-    id: '2',
-    name: 'Jaara Huile Végétale Raffinée 5L',
-    description: 'Huile végétale raffinée de qualité supérieure, produit du Sénégal.',
-    price: 7750,
-    imagePath: 'images/huile.png',
-    unit: '5L',
-  ),
-  Product(
-    id: '3',
-    name: 'CSS Souki Sucre Blanc 1kg',
-    description: 'Sucre blanc de qualité, produit par la Compagnie Sucrière Sénégalaise.',
-    price: 12000,
-    imagePath: 'images/sucre.png',
-    unit: '1kg',
-  ),
-];
-
-// Panier global simple
 class CartItem {
   final Product product;
   int qty;
